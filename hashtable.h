@@ -5,9 +5,11 @@
 #include <iostream>
 
 class HashTable {
+  enum class CellStatus { Empty = 0, Occupied = 1, Deleted = 2 };
+
   struct Cell {
     Order order;
-    int status = 0;
+    CellStatus status = CellStatus::Empty;
   };
 
   static constexpr std::size_t minimumCapacity = 5;
