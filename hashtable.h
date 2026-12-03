@@ -4,55 +4,60 @@
 
 #include <iostream>
 
-class HashTable {
-  enum class CellStatus { Empty = 0, Occupied = 1, Deleted = 2 };
+class HashTable
+{
+    enum class CellStatus
+    {
+        Empty = 0,
+        Occupied = 1,
+        Deleted = 2
+    };
 
-  struct Cell {
-    Order order;
-    CellStatus status = CellStatus::Empty;
-  };
+    struct Cell
+    {
+        Order order;
+        CellStatus status = CellStatus::Empty;
+    };
 
-  static constexpr std::size_t minimumCapacity = 5;
-  static constexpr std::size_t step = 2;
-  std::size_t arrayCapacity;
-  Cell *cells;
-  std::size_t count = 0;
+    static constexpr std::size_t minimumCapacity = 5;
+    static constexpr double decreaseCapacityFactor = 0.2;
+    static constexpr double increaseCapacityFactor = 0.8;
 
-  static std::size_t normalizedCapacity(std::size_t size);
+    std::size_t arrayCapacity;
+    Cell *cells;
+    std::size_t count = 0;
 
-  static std::size_t hashFor(const Order &order, std::size_t capacity);
+    static std::size_t reduceNumber(int number);
 
-  std::size_t next(std::size_t index) const;
+    static std::size_t reduceString(const std::string &str);
 
-  std::size_t resolveCollision(const Order &order,
-                               bool forInsertion = false,
-                               std::size_t *steps = nullptr) const;
+    std::size_t probe(std::size_t key, std::size_t step) const;
 
-  void insertUnchecked(const Order &order);
+    std::size_t findEmpty(std::size_t key) const;
 
-  void resize(std::size_t capacity);
+    void resize(std::size_t newCapacity);
 
-public:
-  HashTable();
+  public:
+    HashTable();
 
-  explicit HashTable(std::size_t initialCapacity);
+    explicit HashTable(std::size_t initialCapacity);
 
-  ~HashTable();
+    ~HashTable();
 
-  std::size_t size() const;
-  std::size_t capacity() const;
+    std::size_t size() const;
+    std::size_t capacity() const;
 
-  std::size_t hash(const Order &order) const;
+    std::size_t hash(const Order &order) const;
 
-  const Order *search(const Order &order, std::size_t *steps = nullptr) const;
+    std::size_t find(std::size_t key, const Order &order, std::size_t &steps) const;
 
-  const Order *getOrder(std::size_t index) const;
+    bool contains(std::size_t key, const Order &order) const;
 
-  bool add(const Order &order);
+    bool insert(const Order &order);
 
-  bool remove(const Order &order);
+    bool remove(const Order &order);
 
-  void clear();
+    const Order *getOrder(std::size_t index) const;
 
-  void print(std::ostream &out = std::cout) const;
+    void print() const;
 };
